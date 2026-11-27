@@ -1,25 +1,79 @@
-# Wazuh SIEM Home Lab
+**Author:** Anuj Kumar | [LinkedIn](https://linkedin.com/in/anuj-kumar-p) | [TryHackMe](https://tryhackme.com/p/AgreeableAK)
 
-A home SOC lab built to learn how a SIEM/XDR platform collects endpoint telemetry, raises detections, and supports an investigation.
+# 🛡️ Wazuh SOC Home Lab: SIEM, XDR, Detection Engineering & Automated Incident Response with Wazuh
+
+[![SIEM](https://img.shields.io/badge/SIEM%20%26%20XDR-Wazuh%204.14.10-0055FF?style=for-the-badge&logo=wazuh&logoColor=white)](https://wazuh.com/)
+[![Telemetry](https://img.shields.io/badge/Telemetry-Sysmon%20%7C%20EventLog%20%7C%20Syslog-2EA44F?style=for-the-badge)]()
+[![SOAR](https://img.shields.io/badge/Containment-Wazuh%20Active%20Response-D93F0B?style=for-the-badge)]()
+[![Framework](https://img.shields.io/badge/Framework-MITRE%20ATT%26CK-8A2BE2?style=for-the-badge)]()
+
+
+> This repository documents an end-to-end **Security Operations Center (SOC)** engineering and threat-hunting lab built from scratch using **Wazuh**, **Sysmon**, **Ubuntu Linux**, and **Windows**. Across **8 structured phases (Phases 0–7)**, I architected a centralized SIEM/XDR pipeline, onboarded multi-OS endpoints, engineered custom XML detection rules, implemented real-time File Integrity Monitoring (FIM), automated SSH brute-force containment via Active Response (`iptables`), and conducted a full multi-host incident investigation mapped to MITRE ATT&CK.
+
+TL;DR - A home SOC lab built to learn how a SIEM/XDR platform collects endpoint telemetry, raises detections, and supports an investigation.
 
 > Built following MYDFIR's *Wazuh SOC Analyst Challenge*. Everything here is my own run-through, with my own screenshots, configs, and troubleshooting notes.
+---
 
-## Repo Structure
+## 👤 Analyst Profile & Project Metadata
 
-```
-wazuh-home-lab/
-├── README.md
-├── screenshots/    proof of each step (secrets redacted)
-└── configs/        ossec.conf snippets, Sysmon config, custom rules
-```
+| Field | Details |
+| :--- | :--- |
+| **Security Analyst** | `Anuj Kumar` |
+| **Target Role** | SOC Analyst L1 • Detection & Incident Response Engineer |
+| **LinkedIn** | https://linkedin.com/in/anuj-kumar-p |
+| **Lab Environment** | • VMware Workstation Pro • Ubuntu Server • Windows 11 Pro |
+| **Lab Reference** | Built following the **MyDFIR Wazuh SOC Analyst Challenge** |
 
 ---
+
+##  Lab Architecture & Data Flow
+
+![Home Lab Architecture](./screenshots/Wazuh-SIEM-SOC-Home-Lab-Architecture.png)
+
+
+---
+
+##  Key SOC Skills Demonstrated
+
+* **SIEM & Log Pipeline Engineering:** Deployed Wazuh Manager, Indexer, Filebeat, and Dashboard; enabled full raw telemetry indexing (`wazuh-archives-*`) for deep forensic threat hunting.
+* **Endpoint Telemetry & Instrumentation:** Onboarded Windows and Ubuntu agents and configured **Sysmon** (Windows & Linux) to capture granular process creation (`Event ID 1`), parent-child trees, and command-line arguments.
+* **Threat Hunting & Log Correlation:** Investigated Windows Security Event IDs (`4624`, `4625`, `4720`, `4722`, `4726`, `4732`), SIDs/RIDs, Logon Types, and correlated Linux `sshd` PIDs with Sysmon process trees.
+* **SOC Visualization:** Designed a multi-panel analyst dashboard tracking failed Windows logons (Metric), authentication spikes (Line Chart), and SSH brute-force sources (Data Table).
+* **Detection Engineering & FIM:** Configured real-time File Integrity Monitoring (`syscheck`) on sensitive directories and authored custom XML detection rules in `local_rules.xml`.
+* **Automated Containment (SOAR):** Configured Wazuh **Active Response** (`firewall-drop`) to dynamically block brute-forcing IPs at the Linux host firewall (`iptables`).
+
+---
+
+##  Project Documentation Index & Phase Breakdown
+
+
+---
+
+### [Phase 0: Wazuh SIEM & XDR Architecture Study](./00_wazuh_architecture_and_foundation.md)
+* **Focus:** Architectural blueprint of Wazuh Agents, Server, Indexer, and Dashboard, communication ports, compliance frameworks (`PCI-DSS`, `HIPAA`, `NIST`, `GDPR`), and core modules.
+* **📄 Full Documentation:** [`00_wazuh_architecture_and_foundation.md`](./00_wazuh_architecture_and_foundation.md)
+
+
+
+## 📁 Repository Structure
+
+```text
+wazuh-soc-lab/
+├── README.md                                        # Project overview (this file)
+├── 00_wazuh_architecture_and_foundation.md          # Phase 0: Wazuh SIEM/XDR architecture & core concepts
+├── 01_wazuh_server_deployment.md                    # Phase 1: Server installation, Filebeat & archive indexing
+├── 02_endpoint_agents_and_sysmon.md                 # Phase 2: Windows/Linux agent onboarding & Sysmon setup
+├── 03_telemetry_generation_and_log_analysis.md      # Phase 3: Adversary simulation & cross-log threat hunting
+├── 04_soc_dashboard_and_visualizations.md           # Phase 4: Custom SOC dashboard panels & KQL visualizations
+├── 05_fim_and_custom_detection_rules.md             # Phase 5: Real-time FIM & custom XML detection rules
+├── 06_active_response_ssh_containment.md            # Phase 6: Automated SSH brute-force blocking (firewall-drop)
+├── 07_end_to_end_soc_investigation_report.md        # Phase 7: Formal SOC incident investigation & IOC report
+├── screenshots/                                     # Folder storing all labeled screenshot proofs
+└── configs/        ossec.conf snippets, Sysmon config, custom rules
+```
 
 ## Credits
 
 - [MYDFIR](https://www.youtube.com/@MyDFIR) for the Wazuh SOC Analyst Challenge walkthrough
 - [Wazuh documentation](https://documentation.wazuh.com/)
-
----
-
-**Author:** Anuj Kumar | [LinkedIn](https://linkedin.com/in/anuj-kumar-p) | [TryHackMe](https://tryhackme.com/p/AgreeableAK)
