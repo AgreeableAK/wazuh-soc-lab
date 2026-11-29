@@ -1,6 +1,6 @@
 # Project Documentation: Wazuh SIEM & XDR Architecture Study (Phase 0)
 
-> **Document Purpose:** Technical foundation and architectural blueprint for building an Security Operations Center (SOC) home lab using Wazuh.
+> **Document Purpose:** Technical foundation and architectural blueprint for building an enterprise-grade Security Operations Center (SOC) home lab using Wazuh `4.14.10`.
 
 ---
 
@@ -17,7 +17,7 @@
 ---
 
 ## 2. Summary
-This document outlines the foundational architecture, operational workflows, and security capabilities of **Wazuh**, an open-source Security Information and Event Management (SIEM) and Extended Detection and Response (XDR) platform. Understanding this architecture is the critical prerequisite for deploying, configuring, and conducting threat hunting within a functional SOC environment.
+This document outlines the foundational architecture, operational workflows, and security capabilities of **Wazuh (`v4.14.10`)**, an open-source Security Information and Event Management (SIEM) and Extended Detection and Response (XDR) platform. Understanding this architecture is the critical prerequisite for deploying, configuring, and conducting threat hunting within a functional SOC environment.
 
 ### Key Objectives
 1. Understand the four core components of the Wazuh stack and their data-flow relationships.
@@ -31,17 +31,18 @@ This document outlines the foundational architecture, operational workflows, and
 Wazuh operates on a distributed, scalable client-server model divided into four primary components:
 
 ```
-+-----------------------+       Encrypted Channel       +-----------------------+
-|   Endpoint / Cloud    | ----------------------------> |     Wazuh Server      |
-|    (Wazuh Agent)      |      (TCP/UDP 1514/1515)      |  (Manager & Analysis) |
-+-----------------------+                               +-----------------------+
-                                                                    |
-                                                                    | Filebeat / JSON
-                                                                    v
-+-----------------------+       HTTPS / REST API        +-----------------------+
-|    Wazuh Dashboard    | <---------------------------- |     Wazuh Indexer     |
-|  (Web UI / Kibana)    |                               |  (OpenSearch Engine)  |
-+-----------------------+                               +-----------------------+
++-----------------------------------+       Encrypted TLS       +-----------------------------------+
+|  Endpoints (Wazuh Agent 4.14.10)  | ------------------------> |    Wazuh Server (192.168.99.130)  |
+|  • Windows 11 (192.168.99.128)    |      (TCP/UDP 1514/1515)  |    Host: wazuh (Ubuntu 24.04.5)   |
+|  • Ubuntu 24.04 (192.168.99.129)  |                           |    (Manager & Analysis Engine)    |
++-----------------------------------+                           +-----------------------------------+
+                                                                                  |
+                                                                                  | Filebeat / JSON
+                                                                                  v
++-----------------------------------+       HTTPS / REST API    +-----------------------------------+
+|      Wazuh Dashboard (443)        | <------------------------ |           Wazuh Indexer           |
+|    (OpenSearch Web Interface)     |                           |        (OpenSearch Engine)        |
++-----------------------------------+                           +-----------------------------------+
 ```
 
 
@@ -90,14 +91,28 @@ Wazuh operates on a distributed, scalable client-server model divided into four 
 
 ---
 
-## 5. Host Readiness & Lab Pre-Flight Verification
+## 5. Lab Virtualization & Hardware Allocation Specifications
 
-### Host Machine Specifications (Custom Entry)
-* **Host OS:** `Windows 11 Home`
-* **CPU / RAM Available:** `8 Cores / 24 GB RAM`
-* **Allocated Lab Storage:** `200 GB SSD`
+### Virtual Machine Resource Allocation (`VMware Workstation Pro` — NAT `192.168.99.0/24`)
+* **Wazuh Central Server (`wazuh` / `192.168.99.130`):** Ubuntu `24.04.5 LTS` (Kernel `6.8.0-149-generic`) • `4 vCPU` • `8 GB RAM` • `100 GB SCSI Disk`
+* **Windows Endpoint (`DESKTOP-VP4SBK2` / `192.168.99.128`):** Windows 11 Pro `26H2` (Build `26300.10075`) • `2 vCPU` • `5 GB RAM` • `64 GB Disk`
+* **Linux Endpoint (`ubuntu-linux` / `192.168.99.129`):** Ubuntu `24.04.5 LTS` (Kernel `6.8.0-149-generic`) • `2 vCPU` • `4 GB RAM` • `30 GB SCSI Disk`
 
-> **Host System Specifications & ISO Downloads**  
->![Host System Specifications](./screenshots/Host-System-Info.png)
->![Host Readiness and ISOs](./screenshots/iso-Windows-Ubuntu.png)
 
+> **Host System Specifications**
+>
+> <p align="center">
+>   <img src="./screenshots/Host-System-Info.png" alt="Host System Specifications">
+> </p>
+
+> **ISO Downloads**
+>
+> <p align="center">
+>   <img src="./screenshots/iso-Windows-Ubuntu.png" alt="ISOs">
+> </p>
+
+> **VM Inventory**
+>
+> <p align="center">
+>   <img src="./screenshots/VM-inventory1.jpg" alt="VM Inventory">
+> </p>
