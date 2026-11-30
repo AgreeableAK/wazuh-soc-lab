@@ -66,7 +66,6 @@ TL;DR - A home SOC lab built to learn how a SIEM/XDR platform collects endpoint 
 * **📄 Full Documentation:** [`01_wazuh_server_deployment.md`](./01_wazuh_server_deployment.md)
 
 > **[Wazuh Dashboard & `wazuh-archives-*` Index]**  
-
 > * **Wazuh Overview Dashboard:** ![Wazuh Web Dashboard logged in over HTTPS](./screenshots/01_wazuh_web_overview_dashboard.png)
 
 > * **Wazuh Discover `wazuh-archives-*` Index:** ![Wazuh Discover interface showing the wazuh-archives index](./screenshots/01_wazuh_archives_index.png)
