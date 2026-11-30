@@ -27,10 +27,12 @@ TL;DR - A home SOC lab built to learn how a SIEM/XDR platform collects endpoint 
 
 ---
 
-##  Lab Architecture & Data Flow
+##  Lab Architecture
 
 ![Home Lab Architecture](./screenshots/Wazuh-SIEM-SOC-Home-Lab-Architecture.png)
 
+**End-to-End SOC Dashboard & Active Agents**  
+![Wazuh SOC Lab Hero Overview](./screenshots/04_full_soc_dashboard.png)
 
 ---
 
@@ -54,6 +56,49 @@ TL;DR - A home SOC lab built to learn how a SIEM/XDR platform collects endpoint 
 * **Focus:** Architectural blueprint of Wazuh Agents, Server, Indexer, and Dashboard, communication ports, compliance frameworks (`PCI-DSS`, `HIPAA`, `NIST`, `GDPR`), and core modules.
 * **📄 Full Documentation:** [`00_wazuh_architecture_and_foundation.md`](./00_wazuh_architecture_and_foundation.md)
 
+> **Wazuh Data Flow Diagram**  
+> ![Phase 0 Architecture Diagram](./screenshots/00_architecture_diagram_Topology_Dataflow.png)
+
+---
+
+### [Phase 1: Wazuh Server Deployment & Telemetry Archiving](./01_wazuh_server_deployment.md)
+* **Focus:** Provisioning the Ubuntu `wazuh-server` VM, running the all-in-one Wazuh installer, enabling `logall_json` in `ossec.conf` and `archives` in `filebeat.yml`, building the `wazuh-archives-*` index pattern, and snapshotting the baseline.
+* **📄 Full Documentation:** [`01_wazuh_server_deployment.md`](./01_wazuh_server_deployment.md)
+
+> **[Wazuh Dashboard & `wazuh-archives-*` Index]**  
+
+> * **Wazuh Overview Dashboard:** ![Wazuh Web Dashboard logged in over HTTPS](./screenshots/01_wazuh_web_overview_dashboard.png)
+
+> * **Wazuh Discover `wazuh-archives-*` Index:** ![Wazuh Discover interface showing the wazuh-archives index](./screenshots/01_wazuh_archives_index.png)
+
+---
+
+### [Phase 2: Endpoint Agent Enrollment & Sysmon Telemetry](./02_endpoint_agents_and_sysmon.md)
+* **Focus:** Deploying Wazuh agents on Windows and Ubuntu Linux endpoints, installing **Sysmon** (with XML configurations) on both OSes, and ingesting `Microsoft-Windows-Sysmon/Operational` and Linux `syslog` telemetry.
+* **📄 Full Documentation:** [`02_endpoint_agents_and_sysmon.md`](./02_endpoint_agents_and_sysmon.md)
+
+> **Active Windows & Linux Agents in Wazuh**  
+![Phase 2 Active Agents](./screenshots/02_active_agents_dashboard.png)
+
+---
+
+### [Phase 3: Adversary Simulation, Telemetry Generation & Threat Hunting](./03_telemetry_generation_and_log_analysis.md)
+* **Focus:** Simulating Windows discovery (`whoami`, `ipconfig /all`, `net user`) and rogue admin account creation/deletion (`student1`), launching SSH brute-force and lateral movement from Windows to Linux (`/tmp/loot.txt`), and correlating SSH sessions with Sysmon process events.
+* **📄 Full Documentation:** [`03_telemetry_generation_and_log_analysis.md`](./03_telemetry_generation_and_log_analysis.md)
+
+> **Correlated Windows/Linux Attack Telemetry in Discover**   
+> ![Phase 3 Threat Hunting Logs](./screenshots/03_win_account_events.png)
+
+---
+
+### [Phase 4: Custom SOC Dashboard & Telemetry Visualizations](./04_soc_dashboard_and_visualizations.md)
+* **Focus:** Engineering a custom three-panel SOC analyst dashboard (`MyDFIR-<YourName> Basic SOC Activity Overview`) featuring a **Metric** counter for failed Windows logons (`4625`), a **Line Chart** for authentication activity spikes, and a **Data Table** breaking down SSH brute-force sources.
+* **📄 Full Documentation:** [`04_soc_dashboard_and_visualizations.md`](./04_soc_dashboard_and_visualizations.md)
+
+> **Complete Custom SOC Dashboard**  
+![Phase 4 Custom SOC Dashboard](./screenshots/04_full_soc_dashboard.png)
+
+---
 
 
 ## 📁 Repository Structure

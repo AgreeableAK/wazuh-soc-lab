@@ -126,7 +126,7 @@ Investigating `agent.name: "Bob-Linux"` in `wazuh-archives-*` demonstrated how a
 ## 5. Threat Hunting Summary & Analyst Takeaways
 * **Key Investigation Insight (SID/RID & Logon Types):**
   * **SID Structure (`S-R-X-Y1-Y2-...-Yn`):** E.g., `S-1-5-21-677924109-1182079643-3588112947-1001`, where `S` = SID string, `R` = revision level, `X` = identifier authority, `Y` = subauthorities, and the trailing value is the **Relative Identifier (RID)** (`500` = Administrator, `501` = Guest, `502` = krbtgt, `>=1000` = custom accounts).
-  * **Resolving Blank Account Names:** In **Event ID 4732** (member added to local group), if the target account name is blank (`-`), searching the target SID/RID in Wazuh resolves the exact user (`student1`).
+  * **Resolving Blank Account Names:** In **Event ID 4732** (member added to local group), if the target account name is blank (`-`), searching the target SID/RID in Wazuh resolves the exact user (`bluetester1`).
   * **Logon Types (`Event ID 4624`):** Distinguishes normal console access (**Type 2** Interactive) from lateral movement (**Type 3** Network/SMB, **Type 10** / **Type 7** RDP), alongside `Logon ID` / `Linked Logon ID` chains.
 * **Key Investigation Insight (Session Correlation):**
   * Linking SSH authentication events (`Failed password`, `Accepted password`), `sshd` PIDs, and session IDs with Sysmon process execution (`CommandLine`, terminal session ID) and **View surrounding documents** reconstructs the full attack chain—from brute-force attempts (`fakeuser`) to post-login reconnaissance (`whoami`, `ip a`, `cat /etc/passwd`) and staging (`/tmp/loot.txt`).
