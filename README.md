@@ -91,7 +91,7 @@ TL;DR - A home SOC lab built to learn how a SIEM/XDR platform collects endpoint 
 ---
 
 ### [Phase 4: Custom SOC Dashboard & Telemetry Visualizations](./04_soc_dashboard_and_visualizations.md)
-* **Focus:** Engineering a custom three-panel SOC analyst dashboard (`MyDFIR-<YourName> Basic SOC Activity Overview`) featuring a **Metric** counter for failed Windows logons (`4625`), a **Line Chart** for authentication activity spikes, and a **Data Table** breaking down SSH brute-force sources.
+* **Focus:** Engineering a custom three-panel SOC analyst dashboard (`AgreeableAK - Basic SOC Activity Overview`) featuring a **Metric** counter for failed Windows logons (`4625`), a **Line Chart** for authentication activity spikes, and a **Data Table** breaking down SSH brute-force sources.
 * **📄 Full Documentation:** [`04_soc_dashboard_and_visualizations.md`](./04_soc_dashboard_and_visualizations.md)
 
 > **Complete Custom SOC Dashboard**  
@@ -108,7 +108,7 @@ TL;DR - A home SOC lab built to learn how a SIEM/XDR platform collects endpoint 
 ---
 
 ### [Phase 6: Automated Incident Containment via Active Response](./06_active_response_ssh_containment.md)
-* **Focus:** Enabling Wazuh **Active Response** (`firewall-drop`) on the manager for SSH brute-force alerts (`Rule 5763`) and validating that the Linux agent automatically inserts an `iptables` `DROP` rule blocking the attacking Windows host in real time.
+* **Focus:** Enabling Wazuh **Active Response** (`firewall-drop`) on the manager for SSH brute-force custom alert (`Rule 100101`) and validating that the Linux agent automatically inserts an `iptables` `DROP` rule blocking the attacking Windows host in real time.
 * **📄 Full Documentation:** [`06_active_response_ssh_containment.md`](./06_active_response_ssh_containment.md)
 
 > **Automated `iptables` Block & Attacker Timeout Proof**  
@@ -122,7 +122,7 @@ TL;DR - A home SOC lab built to learn how a SIEM/XDR platform collects endpoint 
 
 > **End-to-End Investigation Evidence & Timeline**  
 > * Screenshot highlighting multi-host alert triage/final investigation deliverable summary.  
-> ![Phase 7 Incident Investigation Report](./screenshots/07_final_report_proof.png)`
+> ![Phase 7 Incident Investigation Report](./screenshots/07_final_report_proof.png)
 
 ---
 
