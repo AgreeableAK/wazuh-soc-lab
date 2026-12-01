@@ -98,7 +98,33 @@ TL;DR - A home SOC lab built to learn how a SIEM/XDR platform collects endpoint 
 ![Phase 4 Custom SOC Dashboard](./screenshots/04_full_soc_dashboard.png)
 
 ---
+### [Phase 5: File Integrity Monitoring (FIM) & Custom Detection Rules](./05_fim_and_custom_detection_rules.md)
+* **Focus:** Configuring real-time `syscheck` FIM on Windows (`C:\company-data`) and Linux (`/opt/company-data`) to capture file hashes on change, and writing a custom XML rule in `local_rules.xml` to trigger a high-severity alert whenever the Windows `Guest` account (`Event ID 4722`) is enabled.
+* **📄 Full Documentation:** [`05_fim_and_custom_detection_rules.md`](./05_fim_and_custom_detection_rules.md)
 
+> **Custom Detection Rule Alert Triggered**  
+![Phase 5 Custom Detection Rule Alert](./screenshots/05_custom_rule_triggered.png)
+
+---
+
+### [Phase 6: Automated Incident Containment via Active Response](./06_active_response_ssh_containment.md)
+* **Focus:** Enabling Wazuh **Active Response** (`firewall-drop`) on the manager for SSH brute-force alerts (`Rule 5763`) and validating that the Linux agent automatically inserts an `iptables` `DROP` rule blocking the attacking Windows host in real time.
+* **📄 Full Documentation:** [`06_active_response_ssh_containment.md`](./06_active_response_ssh_containment.md)
+
+> **Automated `iptables` Block & Attacker Timeout Proof**  
+![Phase 6 Active Response Containment](./screenshots/06_iptables_drop_proof.png)
+
+---
+
+### [Phase 7: End-to-End SOC Incident Investigation Report](./07_end_to_end_soc_investigation_report.md)
+* **Focus:** Formal Tier 1/2 SOC Incident Investigation Report reconstructing the complete multi-host intrusion timeline, MITRE ATT&CK technique mappings, Indicators of Compromise (IOCs), containment actions, and hardening recommendations.
+* **📄 Full Documentation:** [`07_end_to_end_soc_investigation_report.md`](./07_end_to_end_soc_investigation_report.md)
+
+> **End-to-End Investigation Evidence & Timeline**  
+> * Screenshot highlighting multi-host alert triage/final investigation deliverable summary.  
+> ![Phase 7 Incident Investigation Report](./screenshots/07_final_report_proof.png)`
+
+---
 
 ## 📁 Repository Structure
 
